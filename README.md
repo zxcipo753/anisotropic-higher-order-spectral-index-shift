@@ -1,0 +1,105 @@
+# A strict index shift for free and clamped spectra of anisotropic higher-order energies
+
+**Peiwei Wu and Qian Peng** · December 27, 2026
+
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Exact checks](verify.py)
+
+## The comparison
+
+Let $\Omega\subset\mathbb R^d$ be a nonempty bounded connected open set, with integers $d,m\ge2$. For a constant real self-adjoint positive definite map $A$ on symmetric $m$-tensors, consider
+
+$$
+q_{A,\Omega}[u]=\int_\Omega\langle A D^m u,D^m u\rangle\,dx.
+$$
+
+The free and clamped levels $\mu_j$ and $\lambda_j$ use $H^m(\Omega)$ and $H_0^m(\Omega)$ with the same $L^2$ mass. Numbering starts at one. Theorem 1 gives
+
+$$
+\mu_{k+b}<\lambda_k,\qquad b=\binom{d+m-1}{m-1},\qquad k\ge1.
+$$
+
+On Lipschitz domains these are eigenvalues counted with multiplicity. Exactly $b$ free eigenvalues vanish. At a clamped eigenvalue $E$, at least $b+\#\{j:\lambda_j\le E\}$ free eigenvalues lie strictly below $E$. On rough domains the result uses min–max levels and requires no assumption of discreteness on the free side.
+
+## Sums of squares
+
+Theorem 2 treats $q[u]=\sum_{j=1}^r\|b_j(-i\nabla)u\|_2^2$ for independent real homogeneous polynomials of degree $m$ with no common nonzero complex zero. Let $\mathfrak I$ be their ideal and $n$ the dimension of the polynomial kernel. The intermediate levels $\lambda_j^*$ use global $H^m$ functions vanishing almost everywhere outside $\Omega$. They agree with $\lambda_j$ for Lipschitz domains.
+
+- One always has $\mu_{k+n}\le\lambda_k^*\le\lambda_k$.
+- The first comparison is strict at every index if $\mathfrak I$ contains a nonzero homogeneous polynomial of degree $2m-2$ nonnegative on $\mathbb R^d$.
+- Without the sign condition it is still strict at the first $\min(q,r-1)$ indices of every cluster of multiplicity $q$ in the $\lambda_j^*$ list.
+
+For the trace-free derivative on a Lipschitz domain with connected exterior, Corollary 8 and Section 4.4 give strictness except possibly at the last index of a cluster of multiplicity at least $r$.
+
+The dimension $n$ lies between $b$ and $m^d$. For the pure derivatives $\partial_j^m$, the monomials whose individual exponents are less than $m$ give $m^d$ zero modes. The polynomial $\xi_1^{2m-2}$ gives strictness. Whether a larger spectral shift holds requires a separate argument.
+
+## Guide to the proof
+
+The [full derivative comparison of Wu and Peng](https://doi.org/10.5281/zenodo.25646963) treats $A=I$ on Lipschitz domains. Section 1 shows why the radial moment argument can fail for anisotropic symbols. Section 2 constructs a differential matrix square root of $Q=\sum b_j^2$ and projects an inverse potential off the full polynomial kernel.
+
+Section 3 applies $L(-i\nabla)$ before dilation. Membership in the ideal keeps the test zero almost everywhere outside the domain. Homogeneity gives the commutator in (11). When there is no nonnegative multiplier, products of symbols with Fourier transforms bound the dimension of the equality space. A finite-dimensional restriction returns the count to the scalar levels.
+
+Section 4 separates affine equivalence from equality of symbols. For the normalized trace-free derivative on a ball, Proposition 10 identifies the positive radial free spectrum with a clamped angular sector. Despite equality for individual trial functions, Theorem 11 gives strict ordering of the full positive lists on every ball. Rotation weights and an extra free trial function of higher angular degree supply the missing index.
+
+## Reproduction
+
+Use [Tectonic](https://tectonic-typesetting.github.io/) and Python 3.8 or later with assertions enabled. The script uses the standard library offline. Tectonic may download packages on its first run.
+
+~~~sh
+tectonic -X compile main.tex
+python3 verify.py
+~~~
+
+The success line is `PASS: finite exact checks only`. The computations use integer and rational arithmetic. The Sobolev estimates, spectral statements, polynomial ideal argument and general identities are proved analytically. No spectrum is discretized.
+
+| Calculation | Finite scope |
+| --- | --- |
+| Plates and projection | 250 planar Hessian samples at $\sigma=\pm3/5$, signed cubic curls and the mass fraction $51/100$ on a square |
+| Two-point measures | 54 parameter and frequency pairs, five negative differences and three ties. Each tie violates a sampled quadratic-weight identity below. |
+| Clifford matrices | All 2,046 basis columns for 1 through 10 generators, checking involutions, anticommutation and one integer linear combination per size |
+| Trial functions | Exact polynomial integrals for the eight-component square and the scalar annulus in Example 5, including mass, pairing and energy |
+| Dilation | 24 planar checks for $2\le m\le7$ of the polynomial commutator, skew pairing and Gaussian integrals |
+| Harmonic symbols | 80 checks in dimensions two and three for $2\le m\le6$ using the real and imaginary parts of $(x_1+i x_2)^m$, including the radial Laplacian |
+| Angular trials | 27 pairs of radial polynomials for the construction in Theorem 11, with $d=2,3,5$, $m=2,3,4$ and $M=m,m+1,m+3$. These test the boundary jets, the two norm identities and strict trial quotients, assuming unit angular normalization. |
+| Kernel and clusters | 12 pure-power Hilbert series and 2,520 instances of the index arithmetic assuming the bound in Lemma 7 |
+| Alternative quadratic weights | 20 formal-gradient calculations, Euler's identity on 4,911 monomials, and 16 Gaussian integrations by parts with complex amplitudes |
+
+For the square trial the three symbol rows are $X^2+XY$, $2XY+Y^2$ and $2Y^2$. The unprojected potential has the single nonzero component $[x(1-x)y(1-y)]^4$. For the annulus the projection leaves opposite constants in the two complementary components.
+
+| Trial domain | Projected potential $R(v)$ | Clamped data $R(u)$ |
+| --- | ---: | ---: |
+| Unit square | $159128323200/13538339$ | $4598064/67$ |
+| Annulus of radii 1 and 2 | $1576960/7173$ | $963040/99$ |
+
+## An alternative calculation for full derivative control
+
+For positive definite $A$ one can also rule out equality by quadratic weights. Here are the identities behind the additional checks. Let $g$ be a nonzero scalar compactly supported potential as in (9). For any real homogeneous $C$ of degree $m-1$, all symbols $\xi_i C$ are in the span of the $b_j$. Thus the corresponding functions $w_i$ belong to the same eigenspace on $\mathcal Z$ by the proof of Lemma 7. Write $F_i=\widehat w_i=\xi_i C\widehat g$ and $X_h=h\cdot x$.
+
+Test the equation for $w_i$ with $X_h^2w_j$ and subtract the conjugate of the reversed test. These tests remain in $\mathcal Z$ by compact support. With $\partial_h=h\cdot\nabla_\xi$, the mass cancels and the energy difference is
+
+$$
+0=\int Q\,\partial_h S_{ij}=-\int(\partial_h Q)S_{ij},\qquad
+S_{ij}=(\partial_h F_i)\overline{F_j}-F_i\overline{\partial_h F_j}.
+$$
+
+For orders zero through two, the derivatives of $F_i$ have the $H^m$ Fourier weight in $L^2$ since polynomial multiples of $w_i$ belong to $H^m$. This gives integrability by Cauchy–Schwarz and justifies integration by parts with expanding cutoffs. The terms differentiating the common amplitude in $S_{ij}$ have zero real part. Consequently, for $G=\nabla Q$,
+
+$$
+\int L_{ij}(h,C)|\widehat g|^2=0,\qquad
+L_{ij}(h,C)=(h\cdot G)(h_i\xi_j-h_j\xi_i)C^2 .
+$$
+
+Set $C=\xi_2^{m-1}$ and $D=\xi_1\xi_2^{m-2}$. The coefficient test treats $G$ as independent variables and checks
+
+$$
+\begin{aligned}
+(\xi\cdot G)C^2
+={}&\frac d4\big[L_{12}(e_1,C+D)-L_{12}(e_1,C-D)\big]\\
+&+\sum_{j=2}^d\big[L_{1j}(e_1+e_j,C)-L_{1j}(e_1,C)-L_{1j}(e_j,C)\big].
+\end{aligned}
+$$
+
+The first term is $dG_1\xi_1 C^2$ since $\xi_2D=\xi_1C$. Each summand is $(G_j\xi_j-G_1\xi_1)C^2$. Integration against $|\widehat g|^2$ annihilates the right side, whereas $\xi\cdot G=2mQ$ makes the left integral positive. The separate Gaussian tests use data outside the eigenfunction hypothesis so the integration-by-parts sign is tested on nonzero values.
+
+## License
+
+See the [MIT license](LICENSE).

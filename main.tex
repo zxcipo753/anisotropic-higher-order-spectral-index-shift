@@ -1,0 +1,1076 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.15in,textheight=8.9in,centering]{geometry}
+\usepackage{amsmath,amsthm,unicode-math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={A strict index shift for free and clamped spectra of anisotropic higher-order energies},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Eigenvalue inequalities for elliptic forms on symmetric derivative tensors},
+  pdfkeywords={Neumann eigenvalues, Dirichlet eigenvalues, free plate, anisotropic elliptic operators, spectral inequalities}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pol}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\setlength{\skip\footins}{16pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{A strict index shift for free and clamped spectra\\
+of anisotropic higher-order energies}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bounded connected Lipschitz domain in $\R^d$, $d\ge2$, and
+every constant positive definite quadratic energy in the derivatives
+of order $m\ge2$, the $k$th positive free eigenvalue is strictly below
+the $k$th clamped eigenvalue for all $k\ge1$.
+The shift in the full free list is $\binom{d+m-1}{m-1}$.
+For sums of squares of homogeneous differential operators with no common
+nonzero complex characteristic, we prove the weak comparison after
+removing the full free kernel. A nonzero nonnegative homogeneous polynomial of degree
+$2m-2$ in the symbol ideal gives strictness and yields the
+shift $m^d$ for the pure coordinate derivatives. The proof applies the generator of dilations to a
+derivative of the potential that vanishes in every complementary
+component. For the normalized trace-free derivative on a ball,
+the positive radial free spectrum agrees with the clamped spectrum
+in each spherical harmonic of degree $m$, yet the full positive lists
+still satisfy the strict comparison.
+\end{abstract}
+
+\section{The positive spectra}\label{sec:intro}
+
+Let $\Omega\subset\R^d$ be a nonempty bounded connected open set and
+let $d,m\ge2$ be integers. Write $S=\Sym^m(\R^d)$ with the inner product
+inherited from the full tensor product. For a constant real self-adjoint
+positive definite map $A:S\to S$ put
+\[
+ q_{A,\Omega}[u]=\int_\Omega \ip{A D^m u}{D^m u}\dd x,
+ \qquad
+ |D^m u|^2=\sum_{|\alpha|=m}\frac{m!}{\alpha!}|\partial^\alpha u|^2 .
+\]
+Here $D^m u$ is the full tensor of ordinary partial derivatives. We use
+the same energy and the same $L^2(\Omega)$ mass on two form domains.
+Write $\mu_j$ for the free levels on $H^m(\Omega)$ and $\lambda_j$
+for the clamped levels on $H^m_0(\Omega)$, the closure of
+$C_c^\infty(\Omega)$ in $H^m(\Omega)$. A level on a space $X$ means
+\[
+   \inf_{\substack{F\subset X\\ \dim F=j}}\;
+          \max_{0\ne u\in F}\frac{q_{A,\Omega}[u]}{\norm{u}_\Omega^2},
+   \qquad \norm{u}_\Omega=\norm{u}_{L^2(\Omega)} .
+\]
+On Lipschitz domains both lists are eigenvalues, starting at one and
+counted with multiplicity. On rough domains we use the variational
+definition without assuming a discrete free spectrum.
+
+Domain inclusion gives $\mu_k\le\lambda_k$. The free kernel consists
+of the polynomials of degree less than $m$ restricted to $\Omega$.
+Its dimension is $b=\binom{d+m-1}{m-1}$. The clamped kernel is trivial.
+
+\begin{theorem}\label{thm:main}
+For every $\Omega,d,m,A$ as above and every integer $k\ge1$,
+\[
+                         \mu_{k+b}<\lambda_k .
+\]
+In particular, on a Lipschitz domain, at each clamped eigenvalue $E$,
+\[
+ \#\{j:\mu_j<E\}\ \ge\ b+\#\{j:\lambda_j\le E\}.
+\]
+\end{theorem}
+
+For the full derivative energy $A=I$, Provenzano
+\cite[Theorem~1.1 and Remark~2.3]{Provenzano} proved
+$\mu_{k+m}<\lambda_k$ under compactness of the embedding
+$H^m(\Omega)\hookrightarrow L^2(\Omega)$ and proposed the shift $b$,
+possibly with strict inequality. For $m=2$ one has $b=d+1$.
+Lotoreichik \cite[Theorems~1.1 and~1.2]{Lotoreichik} obtained
+$\mu_{k+d}\le\lambda_k$ for $d\ge3$ and $\mu_{k+d+1}\le\lambda_k$
+for $d\ge2$ under reflection symmetry in $d-1$ mutually orthogonal
+hyperplanes on bounded connected Lipschitz domains.
+Wu and Peng \cite[Theorem~1]{WP} proved the strict shift $b$ for
+$A=I$ on such domains. Theorem~\ref{thm:main} allows arbitrary
+positive definite $A$ and needs no boundary regularity for the
+min--max inequality.
+
+\paragraph{Where anisotropy enters.}
+The symbol $Q(\xi)=\ip{A\xi^{\otimes m}}{\xi^{\otimes m}}$
+determines the clamped form by zero extension and Plancherel's theorem.
+The free form also detects boundary terms.
+For $A=c\,G^{\otimes m}|_S$ with $c>0$ and $G$ symmetric positive
+definite, an affine change of variables reduces both forms to $A=I$.
+If only $Q(\xi)=c(\xi^TG\xi)^m$, the radial argument of \cite{WP}
+still applies after normalization, even when the free form changes.
+We return to this distinction in Section~\ref{sec:models}.
+
+For $d=m=2$, in the orthonormal coordinates
+$(H_{11},\sqrt{2}H_{12},H_{22})$ on $S$, take
+$A=\operatorname{diag}(1,1,5)$. Then
+\[
+ Q(\xi)=\xi_1^4+2\xi_1^2\xi_2^2+5\xi_2^4 .
+\]
+This is no real polynomial square. The absence of odd powers would
+force a quadratic root to have zero mixed term, giving the middle
+coefficient $\pm 2\sqrt5$. There is a second obstruction.
+For plates the strictness argument of \cite[Section~3]{WP} compares
+averages of $t^2$, $t=|\xi|^2$, with weights $t^2$ and $t$. Substituting
+$Q$ for $t^2$ can reverse the sign. Give $(0,1)$ and $(2,0)$ unit mass
+each. The pairs $(Q,t)$ are $(5,1)$ and $(16,4)$, so
+\[
+ \left(\int Q^2\right)\left(\int t\right)
+ -\left(\int Qt\right)\left(\int Q\right)
+ =281\cdot5-69\cdot21=-44 .
+\]
+Splitting each mass between antipodes and smoothing in small balls
+preserves the sign. Thus positivity of the density alone cannot give
+the required moment comparison.
+
+\paragraph{A test that vanishes in the holes.}
+We use the inverse, projection and direct sum of \cite{WP}.
+Factoring a sum of squares by Clifford matrices gives a differential
+square root for every $A$. Equality in the trial comparison would
+give a potential $V$ satisfying, with $\D=-i\nabla$,
+\[
+ Q(\D)V=\rho\,\ind_\Omega V,\qquad
+ D^m V=0\quad\text{a.e. outside }\Omega .
+\]
+The operator $x\cdot\nabla$ need not kill the different polynomials
+that $V$ can carry in the holes. We first apply $(-\Delta)^{m-1}$.
+This kills every such polynomial and still leaves two derivatives in
+$L^2$ locally. Dilation now gives a whole-space commutator of one sign
+by homogeneity of $Q$. This argument extends to energies that control
+only selected combinations of derivatives.
+
+\subsection{Sums of squares and the free kernel}
+
+Let $b_1,\ldots,b_r$ be linearly independent real homogeneous
+polynomials of degree $m$ in $d$ variables. Set
+\[
+ q_\Omega[u]=\sum_{j=1}^r\norm{b_j(\D)u}_\Omega^2,\qquad
+ Q=\sum_{j=1}^r b_j^2,\qquad
+ \mathfrak I=(b_1,\ldots,b_r)\subset\C[\xi_1,\ldots,\xi_d].
+\]
+We require that
+\begin{equation}\label{eq:ell}
+ b_1(\zeta)=\cdots=b_r(\zeta)=0,\quad \zeta\in\C^d
+                 \quad\Longrightarrow\quad \zeta=0 .
+\end{equation}
+This is complex ellipticity of the system. In particular, for real
+$\xi$ and some $a_0,a_1>0$ we have
+$a_0|\xi|^{2m}\le Q(\xi)\le a_1|\xi|^{2m}$.
+Define
+\[
+ \Pol=\{h\in\C[x_1,\ldots,x_d]: b_j(\D)h=0\ (1\le j\le r)\},
+ \qquad n=\dim\Pol .
+\]
+Under \eqref{eq:ell} this is the full free kernel and $n$ is finite,
+as shown below. We use $\mu_j,\lambda_j$ for the levels of $q_\Omega$.
+
+For rough sets a distinction on the clamped side is useful. Denote
+by $\lambda_j^*$ the levels on
+\[
+ \Z=\{U\in H^m(\R^d): U=0\ \text{a.e. on }\R^d\smallsetminus\Omega\},
+\]
+using restriction to $\Omega$ in both integrals. Zero extension gives
+$\lambda_j^*\le\lambda_j$, with equality on Lipschitz domains.
+For instance, removing a point from a planar disk does not change
+$\Z$, whereas every zero extension from $H^2_0$ of the punctured disk
+vanishes at that point by continuity.
+
+\begin{theorem}\label{thm:system}
+Under \eqref{eq:ell}, for every nonempty bounded connected open set $\Omega$
+and every $k\ge1$,
+\begin{equation}\label{eq:comparison}
+                     \mu_{k+n}\le\lambda_k^*\le\lambda_k .
+\end{equation}
+The first inequality is strict for all $k$ if the ideal $\mathfrak I$ contains
+a nonzero real homogeneous polynomial $L$ of degree $2m-2$ with
+$L(\xi)\ge0$ on $\R^d$.
+Even without this condition, if the full cluster at $E$ runs from $a$
+through $c$ in the list $\lambda_j^*$, then
+\[
+            \mu_{k+n}< E\qquad
+        (a\le k\le c,\quad k-a+1<r).
+\]
+\end{theorem}
+
+\begin{example}[Pure derivatives]\label{ex:pure}
+Take $b_j=\xi_j^m$ for $1\le j\le d$.
+The kernel has the basis $x^\alpha$ with $0\le\alpha_j<m$ for each $j$.
+Since $\xi_1^{2m-2}\in\mathfrak I$, the energy $\sum_j\norm{\partial_j^m u}_\Omega^2$
+satisfies $\mu_{k+m^d}<\lambda_k$.
+For $d=m=2$ the energy $\norm{u_{xx}}^2+\norm{u_{yy}}^2$ has the
+additional zero mode $xy$ and the shift is four.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:system}]
+Choose an orthonormal basis $E_1,\ldots,E_r$ of $S$. Put
+$b_j(\xi)=\ip{A^{1/2}\xi^{\otimes m}}{E_j}$ on real vectors.
+Invertibility of $A^{1/2}$ makes the $b_j$ a basis in degree $m$.
+Their squared derivative norms sum to $q_{A,\Omega}$ since the
+phase $(-i)^m$ cancels.
+Now $\Pol$ consists of the polynomials of degree less than $m$ and
+$L(\xi)=|\xi|^{2m-2}$ belongs to $\mathfrak I$.
+For the counting assertion take the last index of the clamped cluster.
+\end{proof}
+
+\section{Kernels and trial functions}\label{sec:trial}
+
+We use complex spaces and inner products linear in the first variable.
+The forms have real coefficients after cancellation of the phase,
+so complexification preserves eigenvalues and multiplicities.
+For vectors we sum energies and squared norms over components.
+
+\subsection{The form domains}
+
+By the Nullstellensatz, \eqref{eq:ell} puts some power of each
+coordinate in $\mathfrak I$. Thus $\mathfrak I$ contains every monomial of sufficiently
+large degree $M$. If $b_j(\D)u=0$ for every $j$ on a connected open
+set, then $D^M u=0$ there in distributions. On each ball the
+derivatives of order $M-1$ are constant. Subtracting a homogeneous
+polynomial with these derivatives and iterating gives a polynomial
+of degree less than $M$. Agreement on overlapping balls gives one
+polynomial, which belongs to $\Pol$ since polynomial identities extend
+from a ball. This argument also applies on the exterior of a ball
+when $d\ge2$.
+
+On a bounded Lipschitz domain the free form norm is equivalent to
+the $H^m$ norm. For positive definite $A$ this follows at once from
+Rellich compactness into $H^{m-1}$, since a sequence of unit $H^m$
+norm cannot converge to zero in $L^2$ and in all top derivatives.
+For \eqref{eq:ell} apply the Korn inequality of Diening and Gmeineder
+\cite[Theorem~1.3]{DG} to the real operator $(b_j(\nabla))_j$ with exponent two,
+separately to real and imaginary parts. Bounded Lipschitz domains
+are John domains. Hence the free form is closed with compact form
+embedding in either case.
+
+If $U\in\Z$, every derivative through order $m$ vanishes almost
+everywhere on $\Omega^c$. Indeed a Sobolev function has gradient
+zero almost everywhere on its zero set, by absolute continuity on
+almost every coordinate line and the one-dimensional density theorem.
+Iterate this fact on the derivatives, using real and imaginary parts.
+In particular
+\[
+             q_\Omega[U|_\Omega]=\int_{\R^d} Q|\widehat U|^2\dd\xi .
+\]
+We use the unitary Fourier transform with kernel
+$(2\pi)^{-d/2}e^{-ix\cdot\xi}$.
+The form norm controls the global $H^m$ norm by ellipticity.
+Since all supports lie in a fixed ball, the embedding into $L^2$ is
+compact. Both $\Z$ and the image of $H^m_0(\Omega)$ under zero
+extension are closed in $H^m(\R^d)$ and dense in $L^2(\Omega)$
+after restriction. Closedness of the second space follows
+by approximation by test functions, since zero extension is then an
+isometry. Both kernels are trivial by $Q>0$ off zero.
+On Lipschitz domains the two spaces agree. Indeed, localize a function
+in $\Z$ by a partition of unity in boundary graph charts and the
+interior. Translating each boundary piece a short distance in the
+inward graph direction moves its compact support strictly inside
+$\Omega$. Mollification and continuity of translation in $H^m$ give
+the desired approximation.
+
+\subsection{How many zero modes?}\label{sec:nullity}
+
+One can compute the shift directly from the symbols.
+Writing $\mathcal R=\C[\xi_1,\ldots,\xi_d]$, we have
+\begin{equation}\label{eq:size}
+    n=\dim_{\C}(\mathcal R/\mathfrak I),\qquad
+    \binom{d+m-1}{m-1}\le n\le m^d .
+\end{equation}
+Indeed, in each degree the pairing $(p,h)\mapsto (p(\D)h)(0)$
+is perfect, as seen on monomials. Annihilating all multiples of each
+$b_j$ in this pairing means that all Taylor coefficients of
+$b_j(\D)h$ vanish. This proves the formula, and degrees below $m$
+give the lower bound.
+
+For the upper bound choose $d$ complex linear combinations of the $b_j$
+with no common projective zero over $\C$. At each step choose a
+combination that does not vanish identically on any irreducible
+component of the current projective zero set. Only finitely many
+proper linear subspaces of coefficients are excluded by
+\eqref{eq:ell}. Each nonempty intersection drops the dimension, starting
+at $d-1$. The chosen forms constitute a homogeneous system of parameters
+in the polynomial ring and hence a regular sequence
+\cite[Lemmas~10.104.2 and 10.104.7]{Stacks}. Indeed one may localize at the homogeneous maximal ideal
+since a nonzero homogeneous element of a graded quotient stays nonzero
+there. For each successive quotient, injectivity of multiplication by
+the next form multiplies the Hilbert series by $1-t^m$. Thus the final
+series is $(1+t+\cdots+t^{m-1})^d$. Passing to $\mathcal R/\mathfrak I$ can only decrease
+its value at one. Equality at the upper bound holds exactly for $r=d$,
+since any extra independent form already lowers the dimension in degree
+$m$. Example~\ref{ex:pure} therefore attains the largest kernel dimension.
+Optimality of a spectral shift would require a separate argument.
+
+\subsection{A differential square root}
+
+Adjoining $\Pol$ to a clamped trial space leaves the energy unchanged
+but can cost much of the mass. Let $\Pi$ be the $L^2(\Omega)$ projection
+onto $\Pol$, taken componentwise for vectors. For the Hessian energy
+on the unit square the clamped function $u=[x(1-x)y(1-y)]^2$ has
+constant affine projection by reflection symmetry. Since $\int u=1/900$
+and $\int u^2=1/630^2$, one has
+\[
+       \frac{\norm{(I-\Pi)u}_\Omega^2}{\norm{u}_\Omega^2}
+       =1-\left(\frac{630}{900}\right)^2=\frac{51}{100}.
+\]
+We project a potential instead. To control its remaining mass we
+need a square root of $Q$ that preserves support.
+
+Index an orthonormal basis of $\C^s$, $s=2^r$, by the subsets
+$J$ of $\{1,\ldots,r\}$. Put
+\[
+ \Gamma_j e_J=(-1)^{\#\{i\in J:i<j\}}e_{J\triangle\{j\}},\qquad
+ p(\xi)=\sum_{j=1}^r b_j(\xi)\Gamma_j,\qquad P=p(\D).
+\]
+Toggling $j$ preserves its own sign, so $\Gamma_j$ is a real symmetric
+involution. For $i<j$, toggling $i$ changes the $j$th sign while
+toggling $j$ leaves the $i$th sign unchanged. Hence the matrices
+anticommute and $p(\xi)^*=p(\xi)$, $p(\xi)^2=Q(\xi)I_s$ for real $\xi$.
+In particular $P$ is formally self-adjoint also for odd $m$. For
+$W\in H^m(\R^d;\C^s)$ Plancherel gives
+\begin{equation}\label{eq:whole}
+ \norm{PW}_{\R^d}^2
+   =\int_{\R^d} Q|\widehat W|^2\dd\xi
+   =q_{\R^d}[W].
+\end{equation}
+The two energy densities can differ pointwise. Crucially, $P$ kills
+$\Pol^s$. The projection below works for any Hermitian homogeneous
+polynomial root with this property.
+
+\begin{lemma}\label{lem:inv}
+For $U\in H^m(\R^d;\C^s)$ one can choose
+$V\in H^{2m}_{\loc}(\R^d;\C^s)$ linearly in $U$ so that
+\begin{equation}\label{eq:inv}
+ PV=U,\qquad V|_\Omega\perp\Pol^s,\qquad
+ \sum_{j=1}^r\norm{b_j(\D)V}_{\R^d}^2=\norm{U}_{\R^d}^2 .
+\end{equation}
+Each $b_j(\D)V$ belongs to $H^m(\R^d;\C^s)$.
+\end{lemma}
+
+\begin{proof}
+Set $a=Q^{-1}p\widehat U$ off zero. Then $pa=\widehat U$ and
+$|a|^2=|\widehat U|^2/Q$. The inverse transform $W_>$ of
+$\ind_{\{|\xi|>1\}}a$ is in $H^{2m}$ since
+\[
+ (1+|\xi|^2)^{2m}|a|^2
+   \le (2^m/a_0)(1+|\xi|^2)^m|\widehat U|^2
+   \qquad (|\xi|>1).
+\]
+Near zero $a$ may fail to be locally integrable. Put
+\[
+ W_<(x)=(2\pi)^{-d/2}\int_{|\xi|\le1}
+ \left(e^{ix\cdot\xi}-\sum_{\ell=0}^{m-1}
+             \frac{(ix\cdot\xi)^\ell}{\ell!}\right)a(\xi)\dd\xi .
+\]
+Each $x$-derivative of the bracket is $O(|\xi|^m)$ locally uniformly
+in $x$. For orders below $m$ use the Taylor remainder after
+differentiation, and for higher orders only the exponential remains.
+After multiplication by $a$ the bound is a constant times
+$|\widehat U|$, integrable on the unit ball. Thus $W_<$ is smooth and
+$W=W_>+W_<$ satisfies
+\[
+ \widehat{\D^\alpha W}=\xi^\alpha a\quad (|\alpha|=m),
+ \qquad PW=U .
+\]
+The first identity holds in the Fourier image of $H^m$, since
+$|\xi|^m|a|\le a_0^{-1/2}|\widehat U|$.
+Subtract the unique global polynomial in $\Pol^s$ restricting to
+$\Pi(W|_\Omega)$ and call the result $V$. All $b_j(\D)W$ stay
+unchanged. Summing their squared norms gives
+$\int Q|a|^2\dd\xi=\norm{U}_{\R^d}^2$.
+For a degenerate energy the subtracted polynomial can have degree
+at least $m$. We assert global integrability only for the combinations
+$b_j(\D)V$.
+\end{proof}
+
+\subsection{Two requirements for equality}
+
+For $U\in\Z^s$ let $V$ be given by Lemma~\ref{lem:inv}. Set
+\[
+ u=U|_\Omega,\qquad v=TU=V|_\Omega,\qquad f=(PU)|_\Omega,\qquad
+ R(w)=q_\Omega[w]/\norm{w}_\Omega^2\quad(w\ne0).
+\]
+Since $PU=0$ almost everywhere on $\Omega^c$,
+\eqref{eq:whole} and \eqref{eq:inv} imply
+\begin{equation}\label{eq:pair}
+ \norm{f}_\Omega^2=q_\Omega[u],\qquad
+ q_\Omega[v]\le\norm{u}_\Omega^2,\qquad
+ \ip{v}{f}_\Omega=\norm{u}_\Omega^2 .
+\end{equation}
+Indeed, the inequality discards a nonnegative exterior energy.
+For the last identity take a smooth compactly supported $\eta$ equal
+to one near $\overline\Omega$. Formal self-adjointness and approximation
+in the whole space give
+\[
+ \ip{v}{f}_\Omega=\ip{\eta V}{PU}_{\R^d}
+  =\ip{P(\eta V)}{U}_{\R^d}=\norm{U}_{\R^d}^2 .
+\]
+Thus $T$ is injective. For $U\ne0$ Cauchy--Schwarz gives
+\begin{equation}\label{eq:chain}
+ \norm{v}_\Omega^2\ge\frac{\norm{u}_\Omega^4}{q_\Omega[u]},
+ \qquad R(v)\le\frac{\norm{u}_\Omega^2}{\norm{v}_\Omega^2}\le R(u).
+\end{equation}
+If $R(v)=R(u)=\rho$, equality first leaves zero exterior energy
+and then gives $f=\rho v$ by the positive real pairing in
+\eqref{eq:pair}. Consequently
+\begin{equation}\label{eq:global}
+ \begin{aligned}
+ b_j(\D)V&=0 &&\text{a.e. on }\Omega^c,\quad 1\le j\le r,\\
+ Q(\D)V&=P^2V=PU=\rho\,\ind_\Omega V &&\text{on }\R^d .
+ \end{aligned}
+\end{equation}
+The second line holds in distributions with an $L^2$ right side.
+The local $H^{2m}$ regularity belongs to the potential. No boundary
+regularity of a clamped eigenfunction was used.
+
+\section{Strictness and multiplicity}\label{sec:rigidity}
+
+One polynomial subtraction makes $V$ compactly supported under
+\eqref{eq:global}, since $V$ is polynomial outside a large ball.
+It need not make $V$ vanish in the holes.
+
+\begin{example}[Two exterior constants]\label{ex:annulus}
+For $d=m=2$ take the Hessian energy, $P=-\Delta$ and $\Omega=\{1<|x|<2\}$. Write
+$t=|x|^2$ and set
+\[
+           W(t)=\int_4^t(s-1)^3(s-4)^3\dd s,\qquad 1<t<4 .
+\]
+Continue $W$ by its endpoint constants. The first three derivatives
+match across both circles and the fourth derivatives are piecewise
+bounded. Since $W(4)=0$, the radial function is in $H^4(\R^2)$.
+Moreover $-\Delta W=-4(tW')'$ and its first derivatives vanish at
+both circles, so $u=(-\Delta W)|_\Omega$ is clamped.
+One has $W(1)=3^7\int_0^1 z^3(1-z)^3\dd z=2187/140$.
+Reflection gives $W(t)+W(5-t)=W(1)$. The area element after angular integration is
+$\pi\dd t$, and the linear moments vanish. The affine projection is thus
+$W(1)/2$. After its subtraction, the potential equals $2187/280$ in the
+hole and $-2187/280$ on the unbounded component. This example realizes
+zero exterior energy alone. The second line of \eqref{eq:global} fails
+already by comparing polynomial degrees on the annulus.
+\end{example}
+
+\subsection{A dilation identity}
+
+Fix $\rho>0$ and consider a scalar solution $V_0\in H^{2m}_{\loc}$
+of the exterior conditions and $Q(\D)V_0=\rho\ind_\Omega V_0$ in
+\eqref{eq:global}. Subtract its polynomial $h_\infty\in\Pol$
+on the exterior of a large ball. Then
+\begin{equation}\label{eq:g}
+ g=V_0-h_\infty\in H^{2m}(\R^d),\qquad
+ \supp g\ \text{is compact},\qquad
+ Q(\D)g=\rho\,\ind_\Omega V_0 .
+\end{equation}
+In particular $g=0$ forces $V_0=0$, since a polynomial vanishing
+on $\Omega$ vanishes everywhere.
+
+\begin{lemma}\label{lem:dilation}
+For every real homogeneous polynomial $L\in\mathfrak I$ of degree $\ell=2m-2$,
+a solution as in \eqref{eq:g} with $b_j(\D)g=0$ almost everywhere
+on $\Omega^c$ satisfies
+\begin{equation}\label{eq:virial}
+                 \int_{\R^d} Q L|\widehat g|^2\dd\xi=0 .
+\end{equation}
+In particular a nonzero nonnegative $L$ of this kind rules out every
+nonzero solution of \eqref{eq:global}.
+\end{lemma}
+
+\begin{proof}
+Write $B=L(\D)$ and $H=Q(\D)$. The test will involve one derivative
+of $Bg$. Indeed $L=\sum_j c_j b_j$ with the $c_j$ homogeneous of
+degree $m-2$, by taking the part of degree $\ell$. Thus $Bg\in H^2$
+vanishes almost everywhere on $\Omega^c$, as does its gradient,
+by the zero-set property applied to $b_j(\D)g\in H^m$.
+Also $Bh_\infty=0$.
+For the dilation generator $X=x\cdot\nabla$ put
+\[
+                S_L=\big(X+(d+\ell)/2\big)B .
+\]
+On test functions $X^*=-X-d$, $[B,X]=\ell B$ and $[H,X]=2m H$,
+where $[F,G]=FG-GF$. Hence $S_L^*=-S_L$ and
+$[H,S_L]=2m HB$. It follows that
+\begin{equation}\label{eq:comm}
+  2\operatorname{Re}\ip{Hg}{S_L g}_{\R^d}
+       = 2m\,\ip{Hg}{Bg}_{\R^d}
+       = 2m\int_{\R^d} Q L|\widehat g|^2\dd\xi .
+\end{equation}
+First compute on smooth compactly supported functions, then approximate
+$g$ in $H^{2m}$ with supports in a fixed ball. All three factors
+$Hg,S_Lg,Bg$ converge in $L^2$. This avoids applying an operator
+of order $4m-2$ to $g$ as an $L^2$ function.
+
+Since $S_Lg=0$ almost everywhere on $\Omega^c$, the left pairing is
+$\rho\ip{g+h_\infty}{S_Lg}_{\R^d}$. The $g$ term has zero real part.
+For the polynomial term insert a cutoff equal to one near $\supp g$
+and move $S_L$ to the other factor. There $S_Lh_\infty=0$.
+This proves \eqref{eq:virial}. If $L\ge0$ is nonzero, then $QL>0$
+almost everywhere, so $g=0$ by Plancherel.
+\end{proof}
+
+For $A>0$ the choice $L=|\xi|^{2m-2}$ works because $2m-2\ge m$.
+More generally the order bounds are $m\le\ell\le 2m-1$, the
+upper bound leaving room for the dilation. For $m=1$ only degree
+one meets both bounds, and every nonzero real linear form changes sign.
+In dimension one the two ends may carry different
+polynomials and the positive spectra on an interval coincide
+\cite[Remark~1.2]{Provenzano}.
+
+\subsection{How much room can equality occupy?}
+
+In the absence of a nonnegative $L$, one potential still gives
+several eigenfunctions on $\Z$. Let $\mathcal G_\rho$ be the linear
+space of compactly supported functions $g$ obtained in \eqref{eq:g}
+from scalar solutions of \eqref{eq:global}, where we use the scalar
+equation $Q(\D)V_0=\rho\ind_\Omega V_0$ in the second line. Let $E_\rho$ be the
+eigenspace on $\Z$ at $\rho$, with dimension $q$ (zero if absent).
+
+\begin{lemma}\label{lem:mult}
+If $\mathcal G_\rho\ne0$, then
+$\dim\mathcal G_\rho+r-1\le q$.
+\end{lemma}
+
+\begin{proof}
+For $g\in\mathcal G_\rho$ and $b$ in the real span of the symbols,
+$w=b(\D)g=b(\D)V_0$ belongs to $\Z$. Commuting constant-coefficient
+operators gives $Q(\D)w=\rho b(\D)(\ind_\Omega V_0)$ in $H^{-m}$.
+For $z\in\Z$ choose $\eta\in C_c^\infty$ equal to one near
+$\overline\Omega$. Pairing with $z$ gives
+\[
+ \begin{aligned}
+ \int_{\R^d}Q\widehat w\,\overline{\widehat z}\dd\xi
+   &=\rho\ip{\ind_\Omega V_0}{b(\D)z}_{\R^d}
+    =\rho\ip{\eta V_0}{b(\D)z}_{\R^d}\\
+   &=\rho\ip{b(\D)(\eta V_0)}{z}_{\R^d}
+    =\rho\ip{w}{z}_{\R^d}.
+ \end{aligned}
+\]
+Here $b(\D)z$ vanishes almost everywhere on $\Omega^c$. We thus
+remove the indicator while the derivative is on the test function.
+By linearity all complex combinations give elements of $E_\rho$.
+
+Multiplication by a fixed nonzero $b$ is injective on Fourier
+transforms, so $p_0=\dim\mathcal G_\rho\le q$.
+The transforms are entire by compact support. Order Taylor monomials
+first by total degree and then lexicographically. By elimination
+choose bases of the symbol span and of $\widehat{\mathcal G_\rho}$
+with strictly increasing initial exponents
+$\alpha_1,\ldots,\alpha_r$ and $\beta_1,\ldots,\beta_{p_0}$.
+Indeed at each step setting the first available coefficient to zero
+cuts the remaining dimension by one. The order respects addition, so
+products with initial exponents
+\[
+ \alpha_1+\beta_1,\ \ldots,\ \alpha_r+\beta_1,\
+ \alpha_r+\beta_2,\ \ldots,\ \alpha_r+\beta_{p_0}
+\]
+are independent. All are transforms of eigenfunctions on $\Z$,
+proving the bound.
+\end{proof}
+
+\subsection{Returning to scalar indices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:system}]
+Fix a cluster $\lambda_a^*=\cdots=\lambda_c^*=\rho$ of full
+multiplicity $q=c-a+1$. Take the span of the first $c$ orthonormal
+eigenfunctions on $\Z$ and let $X$ be the direct sum of $s$ copies
+of this span. Each component varies independently. By
+\eqref{eq:inv} and \eqref{eq:chain},
+\[
+ Y=\Pol^s\oplus TX,\qquad \dim Y=s(n+c),\qquad
+ q_\Omega[y]\le\rho\norm{y}_\Omega^2\quad(y\in Y).
+\]
+The sum is orthogonal in mass, and polynomial terms have zero energy.
+The nullspace of $q_\Omega-\rho\norm{\cdot}_\Omega^2$ restricted
+to $Y$ therefore consists of vectors $v=TU$ with $R(v)=R(u)=\rho$ in
+\eqref{eq:chain}, together with zero. Its dimension is at most
+$s\dim\mathcal G_\rho$. Indeed $U$ is unique and linear in $TU$,
+and subtracting the exterior polynomial in each component of $V$
+gives a vector $g\in\mathcal G_\rho^s$ with $Pg=U$.
+
+For clarity, take the finite-dimensional scalar space $F$ spanned
+by all components of all vectors in $Y$. Write $\nu_j$ for the
+free levels restricted to $F$. On $F^s$ they repeat $s$ times each.
+Min--max on $Y$ gives $\mu_{n+c}\le\nu_{n+c}\le\rho$.
+Moreover $Y$ has a subspace of dimension at least
+$s(n+c-\dim\mathcal G_\rho)$ on which the shifted form is negative
+definite. Thus
+\[
+             \mu_{n+c-\dim\mathcal G_\rho}<\rho .
+\]
+Lemma~\ref{lem:dilation} gives $\mathcal G_\rho=0$ under the sign
+condition. In general Lemma~\ref{lem:mult} gives
+$\dim\mathcal G_\rho\le\max(0,q-r+1)$, proving the stated strict
+comparisons. The finite-dimensional restriction avoids any spectral
+assumption on the free form.
+\end{proof}
+
+The comparison permits coincidences at other indices. Dilation of
+the domain by $t$ scales both lists by $t^{-2m}$, precluding an
+absolute positive gap independent of the domain.
+
+\begin{corollary}\label{cor:ext}
+Suppose $\Omega$ is Lipschitz and $\R^d\smallsetminus\overline\Omega$
+is connected. Put $t_0=\dim\big((-\Delta)^{m-1}\Pol\big)$. For a clamped
+eigenvalue $\rho$ of multiplicity $q$ with last index $c$,
+\[
+ \#\{j:\mu_j<\rho\}\ \ge\
+ n+c-\min\{t_0,\max(0,q-r+1)\}.
+\]
+\end{corollary}
+
+\begin{proof}
+It suffices to prove $\dim\mathcal G_\rho\le t_0$.
+Now $V_0=h_\infty$ throughout the exterior, so $g=0$ almost
+everywhere on $\Omega^c$ since the boundary is null.
+The polynomial $h_\infty$ is determined linearly by $g$ via
+\eqref{eq:g} on $\Omega$. Set $B=(-\Delta)^{m-1}$.
+If $Bh_\infty=0$, the proof of Lemma~\ref{lem:dilation} applies
+with $L=|\xi|^{2m-2}$ even if $L\notin\mathfrak I$. Indeed $Bg$ and
+its gradient now vanish outside by the zero-set property of $g$
+itself. These and $Bh_\infty=0$ were the only uses of ideal membership.
+Thus $g=0$, proving injectivity of $g\mapsto Bh_\infty$.
+\end{proof}
+
+\section{Changes of variables and free plates}\label{sec:models}
+
+\subsection{Two reductions to the full derivative case}
+
+\paragraph{Equality of the energies after a change of variables.}
+Assume here that $\Omega$ is Lipschitz and $A>0$. Let $x=x_0+Ly$ with $L$ invertible and write $w(y)=u(x)$. Then
+\[
+ D_y^m w=(L^T)^{\otimes m}D_x^m u,\qquad
+ |D_y^m w|^2=\ip{(LL^T)^{\otimes m}D_x^m u}{D_x^m u}.
+\]
+The Jacobian factors cancel in the Rayleigh quotient. Pullback is an
+isomorphism on $H^m$ and also on $H^m_0$ by approximation. For
+$A=c\,G^{\otimes m}|_S$, take $L=G^{1/2}$. Both spectra on $\Omega$
+are $c$ times the corresponding full derivative spectra on
+$L^{-1}(\Omega-x_0)$. Theorem~1 of \cite{WP} therefore applies directly.
+Conversely these are all the tensors obtained this way, up to a positive
+factor. Testing the free form on $\ip{T}{x^{\otimes m}}/m!$ for $T\in S$
+recovers its quadratic form on constant tensors and hence $A$ by
+polarization.
+
+\paragraph{Normalization of the symbol alone.}
+Suppose only that $Q(\xi)=c(\xi^TG\xi)^m$. The same substitution and
+division by $c$ give the symbol $c^{-1}Q(L^{-T}\xi)=|\xi|^{2m}$.
+The transformed tensor remains positive definite by congruence.
+In particular, full tensor positivity still forces $D^mV=0$
+almost everywhere on $\Omega^c$ in the equality case.
+The radial proof of \cite[Section~3]{WP} therefore carries over.
+Indeed, for a nonzero component $g$ in \eqref{eq:g} put
+$J_j=\int |\xi|^{2j}|\widehat g|^2\dd\xi$ and
+$p_0=\lceil m/2\rceil<m$. Testing \eqref{eq:g} with $(-\Delta)^j g$ for
+$j=m,p_0$ gives $J_{m+j}=\rho J_j$, since $2j\ge m$ kills
+the exterior polynomials and integration by parts removes $h_\infty$.
+But $J_{m+j}/J_j$ strictly increases with $j$ by strict log-convexity
+of the moments, since the measure $|\widehat g|^2\dd\xi$ cannot
+concentrate on a sphere. The example of Section~\ref{sec:intro}
+shows the limitation of this proof.
+
+\subsection{The Poisson ratio}
+
+On a bounded connected Lipschitz domain consider the plate tensor ($m=2$)
+\[
+ A_\sigma H=(1-\sigma)H+\sigma(\tr H)I,\qquad
+ q_{A_\sigma,\Omega}[u]=(1-\sigma)\norm{D^2u}_\Omega^2+
+                              \sigma\norm{\Delta u}_\Omega^2 .
+\]
+Its eigenvalues on the trace-free and scalar summands are $1-\sigma$
+and $1+(d-1)\sigma$. Thus Theorem~\ref{thm:main} gives
+$\mu_{k+d+1}<\lambda_k$ throughout $-1/(d-1)<\sigma<1$.
+The symbol is $|\xi|^4$ for every $\sigma$.
+
+Buoso, Provenzano and Stubbe
+\cite[Theorem~3.1]{BPS} give same-index bounds for plate eigenvalues.
+The clamped eigenvalue is bounded below by the square of the Dirichlet
+Laplacian eigenvalue. On convex domains the free eigenvalue is bounded
+above by the square of the Neumann Laplacian eigenvalue.
+Provenzano \cite[Theorems~2.5, 3.1 and 3.10]{Endpoint} showed on smooth domains that each fixed
+free level tends to zero as $\sigma\uparrow1$. On those domains at $\sigma=1$ the
+positive weak eigenvalues coincide with the clamped ones. Every finite
+free min--max level is then zero because of the infinite-dimensional
+harmonic kernel. At the other endpoint
+$\sigma=-1/(d-1)$, the function $|x|^2$ supplies an extra zero mode.
+Thus symbol positivity alone cannot ensure the free nullity in Theorem~\ref{thm:main}.
+
+For smooth real $u$ the difference of the plate and Hessian densities
+is $\sigma$ times the null Lagrangian
+\[
+ (\Delta u)^2-|D^2u|^2
+   =\operatorname{div}\big((\Delta u)\nabla u-D^2u\,\nabla u\big).
+\]
+Its integral is a boundary flux and vanishes on $H^2_0$ by density.
+On the unit cube, $u=x_1x_2$ gives an energy difference of $-2\sigma$.
+In the open interval, $A_\sigma$ with $\sigma\ne0$ admits only the second
+reduction above, since $c(\xi^TG\xi)^2=|\xi|^4$ forces
+$G=c^{-1/2}I$ and $cG^{\otimes2}=I$.
+
+In the open parameter interval the scalar operator $P=-\Delta$ suffices. For the zero
+extension $U$ of $0\ne u\in H^2_0(\Omega)$, let $W$ solve $-\Delta W=U$
+as in Lemma~\ref{lem:inv} before projection, and take
+$v=(I-\Pi)(W|_\Omega)$. Since $\Delta W=0$ outside $\Omega$ and
+$\ip{v}{-\Delta u}_\Omega=\norm{u}_\Omega^2$, we obtain
+\[
+ \begin{aligned}
+ q_{A_\sigma,\Omega}[v]
+   &=\norm{u}_\Omega^2-(1-\sigma)
+                    \int_{\R^d\smallsetminus\Omega}|D^2W|^2\dd x,\\
+ \norm{v}_\Omega^2
+   &=\norm{W}_\Omega^2-\norm{\Pi(W|_\Omega)}_\Omega^2
+                   \ \ge\ \frac{\norm{u}_\Omega^4}{\norm{\Delta u}_\Omega^2}.
+ \end{aligned}
+\]
+The first line uses the whole-space identity
+$\norm{D^2 W}_{\R^d}^2=\norm{\Delta W}_{\R^d}^2$ on the derivatives.
+Example~\ref{ex:annulus} shows why the second line matters even when
+the exterior integral is zero.
+
+\subsection{When do the transformed rows have potentials?}
+
+For $-1/(d-1)<\sigma<1$ the positive square root of the plate tensor
+acts on Hessians. It need not preserve their row gradients. Set
+\[
+ s_0=\sqrt{1-\sigma},\qquad s_1=\sqrt{1+(d-1)\sigma},\qquad
+ \beta=(s_1-s_0)/d .
+\]
+For $H'=A_\sigma^{1/2}D^2u=s_0D^2u+\beta(\Delta u)I$ the row curls are
+\[
+ \partial_k H'_{ij}-\partial_j H'_{ik}
+ =\beta(\delta_{ij}\partial_k\Delta u-\delta_{ik}\partial_j\Delta u).
+\]
+Taking $u=x_1^3$, $i=j=2$ and $k=1$ gives $6\beta$. For $\sigma\ne0$
+even a single row can fail to be a gradient. This cubic has the least
+possible degree for such a test, since quadratic polynomials have
+constant Hessians.
+
+\begin{proposition}\label{prop:rows}
+Let $B:S\to S$ be real linear. In fixed coordinates every last-index
+row of $B D^m u$ is a gradient for every smooth real $u$ if and only if
+$B$ is a scalar multiple of the identity.
+\end{proposition}
+
+\begin{proof}
+Test the vanishing row curls on the real and imaginary parts of
+$e^{ix\cdot\xi}$, localized by a cutoff equal to one on a ball. For
+$\xi\ne0$ each row of $B\xi^{\otimes m}$ is parallel to $\xi$. In axes
+with first direction $\xi/|\xi|$, every entry with last index different
+from one vanishes. Symmetry gives the same conclusion for each index,
+so $B\xi^{\otimes m}=c(\xi)\xi^{\otimes m}$. On the unit sphere
+$c(\xi)=\ip{B\xi^{\otimes m}}{\xi^{\otimes m}}$ is continuous and takes
+values in the finite spectrum of $B$. Connectedness of the sphere makes
+it constant. Pure powers span $S$ by polarization, proving the claim.
+Conversely each row for a scalar $B$ is the gradient of a scalar
+multiple of an order-$(m-1)$ derivative of $u$.
+\end{proof}
+
+\subsection{A common part of the two spectra on a ball}
+
+The lower endpoint for plates has a counterpart at every order.
+Let $\mathcal H_m$ be the real homogeneous harmonic polynomials of
+degree $m$. Identify these with trace-free symmetric tensors by
+$T\mapsto\ip{T}{\xi^{\otimes m}}$. Use an orthonormal basis of this
+subspace for the $b_j$, multiplied by a common constant so that
+$\sum_j b_j(\xi)^2=|\xi|^{2m}$. Indeed the sum before normalization
+is rotation invariant and positive on the sphere. Condition
+\eqref{eq:ell} follows since $(\xi_i\pm i\xi_j)^m$ for $i\ne j$
+belong to the complex span. For $m=2$ the normalized energy is exactly
+the plate energy at $\sigma=-1/(d-1)$.
+
+For this system $(-\Delta)^{m-1}\Pol$ consists exactly of the
+constants. To see this, restrict $h\in\Pol$ to any real two-plane
+through the origin. In orthonormal coordinates $z=x_1+ix_2$ there,
+both $\partial_z^m h$ and $\partial_{\bar z}^m h$ vanish by the
+harmonic symbols above in the rotated axes. Thus each exponent in
+$z,\bar z$ is at most $m-1$. In particular $h$ has degree at most
+$2m-2$ on every line through zero, hence globally. Conversely
+$|x|^{2m-2}\in\Pol$ by \eqref{eq:harm} below and its $(m-1)$st
+Laplacian is a nonzero constant. By Corollary~\ref{cor:ext}, on
+Lipschitz domains with connected exterior the strict comparison
+therefore holds except possibly at the last index of a cluster of
+multiplicity at least $r$.
+
+Here $\mathfrak I$ has no nonzero nonnegative form of degree $2m-2$.
+Every element of that degree is a sum of products of spherical
+harmonics of degree $m$ with polynomials of degree $m-2$ on the
+sphere. Its integral there vanishes by orthogonality. The next
+result shows what can happen to the trial comparison.
+
+\begin{proposition}\label{prop:radial}
+On the unit ball, the positive radial free eigenvalues for this
+energy coincide, with radial multiplicities, with the clamped
+eigenvalues in any one spherical harmonic of degree $m$.
+More precisely, for $0\ne H_m\in\mathcal H_m$ and $t=|x|^2$,
+\[
+             F(t)\ \longmapsto\ H_m(x)F^{(m)}(t)
+\]
+is an isomorphism at each positive level between the radial free
+eigenspace and the clamped eigenfunctions of the form $H_m(x)f(t)$.
+At every such level equality occurs in \eqref{eq:chain}.
+\end{proposition}
+
+\begin{proof}
+Write $\mathbb B$ for the ball. The harmonic case of Hobson's
+differentiation formula \cite{Hobson} gives
+\begin{equation}\label{eq:harm}
+     H_m(\D)F(t)=(-2i)^m H_m(x) F^{(m)}(t).
+\end{equation}
+Indeed every chain-rule term in which two derivatives hit the same
+$t$ contains a contraction with the identity. In particular
+polynomials in $t$ of degree less than $m$ lie in $\Pol$.
+
+Let $V_0=F(t)$ be a radial free eigenfunction at $\rho>0$.
+Such eigenfunctions exist since the form is rotation invariant
+and its restriction to the infinite-dimensional radial space has
+compact form embedding and finite kernel. Testing against spherical
+averages gives the full weak equation for a radial eigenfunction.
+Interior ellipticity gives smoothness in the ball.
+Near $t=1$ the profile is in $H^m$ in one variable. Continue it
+outside by the polynomial in $t$ of degree at most $m-1$ matching
+these boundary jets through order $m-1$. The continuation belongs
+to $H^m_{\loc}$ by matching traces. All its $b_j(\D)$ derivatives
+vanish outside, so testing the free equation with restrictions of
+global test functions gives
+\[
+                  (-\Delta)^m V_0=\rho\ind_{\mathbb B} V_0
+                  \quad\text{on }\R^d .
+\]
+Subtracting the exterior polynomial gives a compactly supported
+$g\in H^m$ with $(-\Delta)^m g\in L^2$, hence $g\in H^{2m}$ by
+Plancherel. The proof of Lemma~\ref{lem:mult} and \eqref{eq:harm}
+give the claimed clamped eigenfunction. The map is injective since
+$F^{(m)}=0$ would give zero free energy.
+
+Conversely take a clamped eigenfunction $H_m(x)f(t)$ at $\rho$.
+The identity
+$\Delta(H_m f(t))=H_m(4t f''(t)+2(d+2m)f'(t))$
+gives a regular ordinary differential equation near $t=1$ after
+iteration. Thus $f$ is smooth there, with $f^{(j)}(1)=0$ for $j<m$
+by clamping.
+At zero, interior elliptic regularity gives smoothness in $x$.
+Projecting the Taylor expansion on the sphere onto $H_m$ kills all
+powers $\tau^j$ with $j<m$ and those of parity opposite to $m$, where
+$\tau=|x|$. Dividing by $\tau^m$ gives a smooth even function of
+$\tau$, smooth in $t$ at zero.
+Choose $F$ with $F^{(m)}=f$. Commuting $H_m(\D)$ with $(-\Delta)^m$
+in the ball and using \eqref{eq:harm} shows that
+\[
+                   J(t)=\big((-\Delta)^m-\rho\big)F(t)
+\]
+has $J^{(m)}=0$. Adding $J/\rho$ to $F$ makes $J$ zero, since
+$(-\Delta)^m J=0$. It leaves $F^{(m)}$ unchanged.
+Now $F^{(j)}(1)=0$ for $m\le j\le2m-1$. Continuing by its Taylor
+polynomial of degree $m-1$ gives $V_0\in H^{2m}_{\loc}$ satisfying
+\eqref{eq:global}. Testing on the whole space recovers the free
+equation, since restrictions of global test functions are dense
+in $H^m(\mathbb B)$.
+
+Finally let $V=V_0 e$ for any unit vector $e\in\C^s$ and put
+$U=PV$. Then $U\in\Z^s$, $PU=\rho\ind_{\mathbb B}V$ and
+$V|_{\mathbb B}\perp\Pol^s$ by the free equation.
+The potential in Lemma~\ref{lem:inv} is unique among solutions
+of $PV=U$ with the stated orthogonality and square-integrable
+$b_j(\D)V$. Indeed for a difference $W$ we have
+$Q(\D)b_j(\D)W=0$, so each such $L^2$ derivative vanishes by Fourier
+transformation, and $W\in\Pol^s$. Thus $TU=V|_{\mathbb B}$.
+There is zero exterior energy and $f$ in \eqref{eq:pair} is
+$\rho TU$, giving equality.
+\end{proof}
+
+In particular $\dim\mathcal G_\rho=1$ at each positive radial free
+level of the ball. The upper bound follows from the injection in
+Corollary~\ref{cor:ext}, and the radial continuation supplies a nonzero
+element. This attains the dimension bound for potentials. The ordering of the full spectra requires a further step.
+
+\subsection{Strict ordering on the ball}
+
+If the strict shift failed at the last index of a cluster, projection
+of the trial space would have to exhaust all lower positive free modes.
+We show that it misses a mode of high angular frequency.
+
+\begin{theorem}\label{thm:ball}
+For the normalized trace-free energy on any ball in $\R^d$,
+$d,m\ge2$, one has $\mu_{k+n}<\lambda_k$ for every $k\ge1$.
+\end{theorem}
+
+\begin{proof}
+Work on the unit ball by scaling. Fix a clamped eigenvalue $\rho$,
+let $E$ be the span of the clamped modes at or below $\rho$, and
+let $W$ be the span of the free modes strictly between zero and $\rho$.
+Write $c=\dim E$. We must show $\dim W\ge c$.
+By Corollary~\ref{cor:ext} and its proof the only case left is
+$\dim W=c-1$ and $\dim\mathcal G_\rho=1$.
+
+\emph{The projection would be onto.}
+Identify $E$ with its zero extensions. Consider the map
+\[
+       E^s\xrightarrow{\ T\ } H^m(\mathbb B;\C^s)
+              \xrightarrow{\ \mathrm{proj}\ } W^s ,
+\]
+where the projection is orthogonal in mass. For a nonzero vector in
+its kernel the image under $T$ is also orthogonal to $\Pol^s$.
+Its quotient is therefore at least $\rho$ and equality is forced
+in \eqref{eq:chain}. As in the proof of Theorem~\ref{thm:system},
+the kernel injects into $\mathcal G_\rho^s$. Thus its dimension is at
+most $s$, and the map is onto since $\dim W^s=s(c-1)$.
+
+Both arrows respect rotations with a common action on the $s$
+components. In fact, writing $b=(b_1,\ldots,b_r)^T$, we have
+$b(R\xi)=O_R b(\xi)$ with $O_R$ orthogonal. Identify the subset
+basis with the standard basis of the exterior algebra of $\C^r$.
+Then $\Gamma_j$ is exterior multiplication by $e_j$ plus its adjoint.
+The induced unitary $S_R=\bigwedge O_R$ therefore gives
+$p(R\xi)=S_R p(\xi)S_R^{-1}$. The action on vector fields is
+$U(x)\mapsto S_R U(R^{-1}x)$. It commutes with $P$ and preserves
+the sum of the squared derivative norms. Uniqueness of the projected
+potential, proved in Proposition~\ref{prop:radial}, gives equivariance
+of $T$. Rotation invariance of the free form gives it for the projection.
+
+Restrict to rotations in the first coordinate plane. Let $M$ be the
+largest spherical harmonic degree occurring in $E$. Recall that the
+clamped equation is $(-\Delta)^m u=\lambda u$ in the ball. Separation
+in spherical harmonics preserves this equation and the vanishing
+normal derivatives through order $m-1$. Indeed the polar Laplacian
+acts diagonally in the angular variable. Each projected term is
+smooth at zero by the Taylor argument in Proposition~\ref{prop:radial},
+and clamping follows by taking the angular coefficients of the traces
+on an outer annulus. Only finitely many degrees can occur since the
+nonzero projections of eigenfunctions belong to the finite-dimensional
+space $E$ and different degrees are orthogonal.
+
+For the scalar rotation action a weight $j$ means the character
+$e^{ij\theta}$. All weights in $E$ are at most $M$ since harmonics
+of degree $l$ restrict along a rotation orbit to trigonometric
+polynomials of degree at most $l$. A finite-dimensional unitary circle action splits into characters.
+Tensoring with the component action adds its largest weight to the
+largest scalar weight.
+Since an equivariant surjection cannot increase the largest weight,
+$W$ can have no weight greater than $M$.
+
+\emph{An extra free mode.}
+First $M\ge m$. The injection $g\mapsto(-\Delta)^{m-1}h_\infty$
+from Corollary~\ref{cor:ext} takes values in the constants and
+commutes with all rotations. Thus every $g\in\mathcal G_\rho$ and
+its $V_0$ are radial. A nonzero one gives a degree-$m$ clamped mode
+by Lemma~\ref{lem:mult} and \eqref{eq:harm}.
+
+For $j=M,M+m$ take $Y_j(\xi)$ proportional to $(\xi_1+i\xi_2)^j$,
+normalized to have unit $L^2$ norm on the sphere. Orient the rotations
+so its weight is $j$. A clamped mode at some $\lambda\le\rho$ can
+be chosen as $Y_M(x)f(|x|^2)$, since the radial equation and the
+clamping conditions depend only on the degree. Write it as
+$U=Y_M(\D)\Phi$ with $\Phi$ radial and compactly supported in the
+closed ball. Indeed take the $M$-fold primitive of $(-2i)^{-M} f$
+in $t$ with zero jets through order $M-1$ at one and extend by zero.
+Clamping of $f$ makes all jets through order $M+m-1$ vanish there.
+Thus $\Phi\in H^{M+m}(\R^d)$ and the degree-$M$ version of
+\eqref{eq:harm} gives the assertion.
+
+Set $z=Y_{M+m}(\D)\Phi$ and $\widehat v=|\xi|^{-2m}\widehat z$.
+Here $z\in L^2$ is supported in the closed ball, and $v\in H^m$
+since $\widehat v=O(|\xi|^{M-m})$ at zero and the multiplier decays
+at infinity. Radiality of $\widehat\Phi$ and the two angular
+normalizations give, in whole-space norms,
+\[
+ \norm{z}^2=\int |\xi|^{2m}|\widehat U|^2\dd\xi=\lambda\norm{U}^2,
+ \qquad
+ q_{\R^d}[v]=\ip{v}{z}
+       =\int |\xi|^{-2m}|\widehat z|^2\dd\xi=\norm{U}^2 .
+\]
+As in \eqref{eq:chain}, restriction and Cauchy--Schwarz give
+$R(v|_{\mathbb B})\le\lambda$. Equality would make $v$ polynomial
+outside the ball, hence zero there by square integrability.
+It would also give $z=\lambda v$ inside, hence globally.
+Then $\widehat v$ would be supported on a sphere, which is impossible
+for a nonzero $L^2$ function.
+
+The restriction of $v$ has weight $M+m>2m-2$ and is therefore
+orthogonal to $\Pol$, whose elements have degree at most $2m-2$.
+Its quotient is strictly below $\rho$, so its projection onto $W$
+is nonzero and still has weight $M+m$. This contradicts the weight
+bound and proves the theorem.
+\end{proof}
+
+\paragraph{Supplementary calculations.}
+The companion script checks finite polynomial identities, including
+the signs in the dilation commutator and the differentiation formula
+for harmonic symbols. It evaluates trials on the square, annulus and
+ball and checks an alternative quadratic-weight calculation described
+in the companion notes. The spectral statements are proved analytically.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BPS}
+Davide Buoso, Luigi Provenzano and Joachim Stubbe,
+\emph{Semiclassical bounds for spectra of biharmonic operators},
+Rend. Mat. Appl. (7) \textbf{43} (2022), no.~4, 267--314.
+\href{https://arxiv.org/abs/1904.11877}{arXiv:1904.11877}.
+
+\bibitem{DG}
+Lars Diening and Franz Gmeineder,
+\emph{Sharp trace and Korn inequalities for differential operators},
+Potential Anal. \textbf{63} (2025), no.~1, 169--222.
+\href{https://doi.org/10.1007/s11118-024-10165-1}{doi:10.1007/s11118-024-10165-1}.
+
+\bibitem{Hobson}
+E. W. Hobson,
+\emph{On a theorem in differentiation, and its application to spherical harmonics},
+Proc. London Math. Soc. (1) \textbf{24} (1892), no.~1, 55--67.
+\href{https://doi.org/10.1112/plms/s1-24.1.55}{doi:10.1112/plms/s1-24.1.55}.
+
+\bibitem{Lotoreichik}
+Vladimir Lotoreichik,
+\emph{Improved inequalities between Dirichlet and Neumann eigenvalues
+of the biharmonic operator},
+Proc. Amer. Math. Soc. \textbf{152} (2024), no.~6, 2571--2584.
+\href{https://doi.org/10.1090/proc/16749}{doi:10.1090/proc/16749}.
+
+\bibitem{Endpoint}
+Luigi Provenzano,
+\emph{A note on the Neumann eigenvalues of the biharmonic operator},
+Math. Methods Appl. Sci. \textbf{41} (2018), no.~3, 1005--1012.
+\href{https://doi.org/10.1002/mma.4063}{doi:10.1002/mma.4063}.
+
+\bibitem{Provenzano}
+Luigi Provenzano,
+\emph{Inequalities between Dirichlet and Neumann eigenvalues of the
+polyharmonic operators},
+Proc. Amer. Math. Soc. \textbf{147} (2019), no.~11, 4813--4821.
+\href{https://doi.org/10.1090/proc/14615}{doi:10.1090/proc/14615}.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project}, Cohen--Macaulay rings,
+\href{https://stacks.math.columbia.edu/tag/02JN}{Tag 02JN} and
+\href{https://stacks.math.columbia.edu/tag/00ND}{Tag 00ND}.
+
+\bibitem{WP}
+Peiwei Wu and Qian Peng,
+\emph{A strict Neumann--Dirichlet inequality for positive polyharmonic
+eigenvalues}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.25646963}{doi:10.5281/zenodo.25646963}.
+
+\end{thebibliography}
+\end{document}
