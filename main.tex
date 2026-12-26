@@ -158,8 +158,8 @@ The operator $x\cdot\nabla$ need not kill the different polynomials
 that $V$ can carry in the holes. We first apply $(-\Delta)^{m-1}$.
 This kills every such polynomial and still leaves two derivatives in
 $L^2$ locally. Dilation now gives a whole-space commutator of one sign
-by homogeneity of $Q$. This argument extends to energies that control
-only selected combinations of derivatives.
+by homogeneity of $Q$. For systems controlling only selected derivatives,
+Section~\ref{sec:patches} also gives a local argument at flat boundary patches.
 
 \subsection{Sums of squares and the free kernel}
 
@@ -316,7 +316,7 @@ since a nonzero homogeneous element of a graded quotient stays nonzero
 there. For each successive quotient, injectivity of multiplication by
 the next form multiplies the Hilbert series by $1-t^m$. Thus the final
 series is $(1+t+\cdots+t^{m-1})^d$. Passing to $\mathcal R/\mathfrak I$ can only decrease
-its value at one. Equality at the upper bound holds exactly for $r=d$,
+each coefficient. Equality at the upper bound holds exactly for $r=d$,
 since any extra independent form already lowers the dimension in degree
 $m$. Example~\ref{ex:pure} therefore attains the largest kernel dimension.
 Optimality of a spectral shift would require a separate argument.
@@ -585,7 +585,7 @@ are independent. All are transforms of eigenfunctions on $\Z$,
 proving the bound.
 \end{proof}
 
-\subsection{Returning to scalar indices}
+\subsection{Returning to scalar indices}\label{sec:indices}
 
 \begin{proof}[Proof of Theorem~\ref{thm:system}]
 Fix a cluster $\lambda_a^*=\cdots=\lambda_c^*=\rho$ of full
@@ -647,6 +647,75 @@ with $L=|\xi|^{2m-2}$ even if $L\notin\mathfrak I$. Indeed $Bg$ and
 its gradient now vanish outside by the zero-set property of $g$
 itself. These and $Bh_\infty=0$ were the only uses of ideal membership.
 Thus $g=0$, proving injectivity of $g\mapsto Bh_\infty$.
+\end{proof}
+
+\subsection{Flat and cylindrical boundary patches}\label{sec:patches}
+
+A local translation along the boundary lets us differentiate the
+equation through the interface. This can remove the entire loss in
+the count, even if the ideal has no nonnegative multiplier.
+
+\begin{corollary}\label{cor:patch}
+Under the assumptions of Theorem~\ref{thm:system}, one has
+$\mu_{k+n}<\lambda_k^*$ for every $k\ge1$ if $\Omega$ has two
+nonparallel flat boundary patches. One flat patch suffices if
+$m=2$ or $d=2$. Here a flat patch means that in some ball
+centered on the boundary, $\Omega$ agrees with a half-space.
+
+More generally, suppose that in orthogonal coordinates
+$\Omega\cap U=B'\times\omega$, where $U=B'\times B''$ is a product
+of open balls, $B'\subset\R^a$, $1\le a<d$, and both $\omega$ and
+$B''\smallsetminus\overline\omega$ are nonempty open subsets of $B''$.
+The same strict inequality holds if
+\[
+             \binom{a+2m-1}{2m}>\dim(\mathcal R/\mathfrak I)_{2m},
+\]
+where the subscript denotes the homogeneous part of that degree.
+\end{corollary}
+
+\begin{proof}
+Take $g\in\mathcal G_\rho$ and its corresponding $V_0$.
+We show that $g=0$, which suffices by Section~\ref{sec:indices}.
+First take the product patch. By the dimension hypothesis some
+nonzero homogeneous polynomial $F$ of degree $2m$ in the first $a$
+variables belongs to $\mathfrak I$. Write $F=\sum c_j b_j$ with $c_j$
+homogeneous of degree $m$. Hence $w=F(\D)V_0=F(\D)g$
+belongs to $L^2(\R^d)$ and vanishes almost everywhere on $\Omega^c$,
+by applying the zero-set property to the derivatives $b_j(\D)g$.
+On $U$ the indicator of $\Omega$ is independent of the first $a$
+coordinates. Thus $F(\D)(\ind_\Omega V_0)=\ind_\Omega w=w$ there,
+by integration on the $B'$ slices. It follows that
+\[
+                  (Q(\D)-\rho)w=0\qquad\text{on }U\cup\Omega .
+\]
+This connected open set contains a nonempty open exterior piece
+where $w=0$. Distributional solutions of this constant-coefficient
+elliptic equation are smooth by interior regularity and real analytic
+by \cite{MN}. Thus $w=0$ throughout $U\cup\Omega$. Hence
+$F\widehat g=0$ almost everywhere and $g=0$.
+
+For a flat patch we can take $a=d-1$. By the Hilbert series in
+Section~\ref{sec:nullity}, the right side of the dimension condition
+is at most the coefficient of $t^{2m}$ in $(1+\cdots+t^{m-1})^d$.
+This is zero for $d=2$. For $m=2$ it is
+$\binom d4<\binom{d+2}4$, as required.
+
+Finally, at any flat patch take a tangential vector $\tau$ and
+$N>d(m-1)$. The exterior half-ball carries a single polynomial
+$h\in\Pol$ of degree less than $N$, again by the Hilbert series.
+In the ball,
+\[
+ \partial_\tau^N(\ind_\Omega V_0)
+ =\partial_\tau^N(V_0-\ind_{\Omega^c}h)=\partial_\tau^N V_0
+\]
+in distributions. As above $\partial_\tau^N V_0$ solves the
+homogeneous elliptic equation across the patch and vanishes in
+$\Omega$. This argument does not require global derivatives of
+order $N$ in $L^2$. Two nonparallel patches supply a basis of such
+directions. In these coordinates $V_0$ is a polynomial on $\Omega$,
+since every derivative of total order greater than $d(N-1)$ vanishes.
+No nonzero polynomial solves $Q(\D)V_0=\rho V_0$ there. Thus
+$Q(\D)g=0$ globally and $g=0$ by Plancherel.
 \end{proof}
 
 \section{Changes of variables and free plates}\label{sec:models}
@@ -807,6 +876,10 @@ Laplacian is a nonzero constant. By Corollary~\ref{cor:ext}, on
 Lipschitz domains with connected exterior the strict comparison
 therefore holds except possibly at the last index of a cluster of
 multiplicity at least $r$.
+
+Since the degree-$2m$ part of $\mathcal R/\mathfrak I$ is zero
+by the pairing in Section~\ref{sec:nullity}, even one local product
+patch as in Corollary~\ref{cor:patch} gives strictness at every index.
 
 Here $\mathfrak I$ has no nonzero nonnegative form of degree $2m-2$.
 Every element of that degree is a sum of products of spherical
@@ -1016,8 +1089,13 @@ for harmonic symbols. It evaluates trials on the square, annulus and
 ball and checks an alternative quadratic-weight calculation described
 in the companion notes. The spectral statements are proved analytically.
 
+\paragraph{Formalization scope.}
+The Lean 4 companion proves the polynomial kernel bounds given a regular sequence of $d$ forms of degree $m$ in the symbol ideal, the exact counts for full and pure derivatives, and the signed matrix square-root identity.
+It verifies the dilation and trial identities under explicit operator and pairing hypotheses and proves the profile isomorphism at nonzero levels for operators $D,T$ satisfying $DT-TD=I$ with $D$ surjective.
+The finite-dimensional comparisons take spectral, Fourier and angular trial data as hypotheses, leaving the construction of the regular sequence and the analytic realization of the potentials, trials and spectra to the proofs in the text.
+
 \paragraph{Author contributions and use of AI.}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -1046,6 +1124,13 @@ Vladimir Lotoreichik,
 of the biharmonic operator},
 Proc. Amer. Math. Soc. \textbf{152} (2024), no.~6, 2571--2584.
 \href{https://doi.org/10.1090/proc/16749}{doi:10.1090/proc/16749}.
+
+\bibitem{MN}
+C. B. Morrey, Jr. and L. Nirenberg,
+\emph{On the analyticity of the solutions of linear elliptic systems of
+partial differential equations},
+Comm. Pure Appl. Math. \textbf{10} (1957), no.~2, 271--290.
+\href{https://doi.org/10.1002/cpa.3160100204}{doi:10.1002/cpa.3160100204}.
 
 \bibitem{Endpoint}
 Luigi Provenzano,
